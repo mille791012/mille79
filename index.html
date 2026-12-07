@@ -3,28 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>인트로서버 - 보스시간표</title>
-
-<!-- 디스코드 및 SNS 미리보기(Open Graph) 설정 -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="인트로서버">
-<meta property="og:title" content="⚔️ 인트로서버 - 보스시간표">
-<meta property="og:description" content="실시간 다음 보스 3타임 안내 및 중요 보스 출현 5분·1분 전 음성 알림 지원 (커츠띵한번 보고오세요)">
-<!-- 썸네일 이미지 URL을 넣으면 미리보기에 그림이 표시됩니다 (필요시 아래 주석 해제 후 주소 입력) -->
-<!-- <meta property="og:image" content="https://여기에_이미지_주소를_넣으세요.png"> -->
-<meta name="theme-color" content="#f0a23a">
-
-<!-- 트위터/큰 이미지 카드 대응 -->
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="⚔️ 인트로서버 - 보스시간표">
-<meta name="twitter:description" content="실시간 다음 보스 3타임 안내 및 중요 보스 출현 5분·1분 전 음성 알림 지원">
-
-<link rel="stylesheet" href="https://googleapis.com">
+<title>보탐</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#160f09;--panel:#21170f;--line:#6b4a2a;--head:#302116;
-  --fg:#f6eee4;--muted:#c1a78e;--gold:#f0a23a;--gold-hi:#ffd08a;
-  --flame:#a85816;--ember:#f08a24;
+  --bg:#070605;--panel:#120f0b;--line:#2a2216;--head:#1b150d;
+  --fg:#efe6d4;--muted:#9a8c74;--gold:#e8b84a;--gold-hi:#ffd978;
+  --flame:#ff6a2b;--ember:#ff9a3c;
   --f-display:"Nanum Myeongjo",serif;
   --f-body:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
   color-scheme:dark;
@@ -32,130 +17,137 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);
   padding:28px 16px 40px;
-  background-image:radial-gradient(ellipse 72% 45% at 50% 0%,rgba(240,138,36,.16),transparent 72%),
-  linear-gradient(145deg,#302116 0%,var(--bg) 48%,#0d0906 100%);
+  background-image:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,106,43,.14),transparent 70%);
   background-repeat:no-repeat;}
-.wrap{max-width:1000px;margin:0 auto;display:grid;gap:20px}
-header{display:grid;gap:8px}
-h1{margin:0;font-family:var(--f-body);font-size:clamp(26px,5vw,38px);font-weight:700;letter-spacing:.02em;
-  color:#fff;-webkit-text-fill-color:#fff;
-  text-shadow:0 1px 0 #ffd08a,0 2px 0 #d28a3c,0 3px 0 #75431c,0 6px 12px rgba(0,0,0,.68)}
-.title-note{font-size:clamp(12px,2vw,16px);font-weight:500;letter-spacing:0;color:var(--muted);
-  -webkit-text-fill-color:var(--muted);text-shadow:none;vertical-align:baseline}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:18px}
+header{display:grid;gap:6px}
+h1{margin:0;font-family:var(--f-display);font-size:clamp(26px,5vw,38px);letter-spacing:.02em;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--flame));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:13px}
 .now{color:var(--gold);font-weight:700}
-.voice-alert{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.voice-alert button{border:1px solid var(--gold);border-radius:7px;padding:7px 11px;background:linear-gradient(180deg,#4a2d16,var(--head));
-  color:var(--gold-hi);font:600 13px var(--f-body);cursor:pointer}
-.voice-alert button:hover{background:linear-gradient(180deg,#68401f,#3d2818)}
-.voice-alert button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-.voice-alert button:disabled{opacity:.55;cursor:not-allowed}
-.voice-status{color:var(--muted);font-size:12px}
-.scroll{overflow-x:auto;border:1px solid rgba(240,174,94,.3);border-radius:10px;background:var(--panel);
-  box-shadow:0 18px 42px rgba(0,0,0,.34),0 3px 8px rgba(0,0,0,.2),inset 0 1px rgba(255,208,138,.07)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 table{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;vertical-align:middle;padding:10px 6px}
 tr>*:last-child{border-right:0}
 tbody tr:last-child>*{border-bottom:0}
-thead th{background:linear-gradient(180deg,#4a2d16,var(--head));color:var(--gold);font-size:15px;font-weight:700;padding:14px 6px;
-  text-shadow:0 1px 2px rgba(0,0,0,.35)}
-thead th:not(.time){font-size:18px}
-thead th.today{color:var(--bg);background:linear-gradient(180deg,var(--gold-hi),var(--ember));box-shadow:inset 0 -4px 0 var(--flame),inset 0 1px rgba(255,255,255,.7)}
-thead th.today::after{content:"오늘";display:block;margin-top:4px;font-size:10px;line-height:1}
-th.time{background:linear-gradient(180deg,#382519,var(--head));color:var(--fg);font-weight:700;font-size:15px;width:82px;white-space:nowrap}
+thead th{background:var(--head);color:var(--gold);font-size:15px;font-weight:700;padding:14px 6px}
+thead th.today{color:var(--bg);background:linear-gradient(180deg,var(--gold-hi),var(--ember))}
+th.time{background:var(--head);color:var(--fg);font-weight:700;font-size:15px;width:82px;white-space:nowrap}
 td{font-size:13.5px;line-height:1.55}
-tbody td{background-image:linear-gradient(180deg,rgba(255,208,138,.025),transparent 75%)}
-tbody tr:hover td:not(.nc):not(.today){background-color:rgba(240,162,58,.08)}
-tbody tr:hover td.today:not(.nc){background-color:rgba(240,162,58,.15)}
 .b{display:block;font-weight:500}
-.b.daily{color:#ffe0ad}
-.b.week{color:#ffc078}
-.b.hot{font-weight:700;font-size:14.5px;color:#ff806b;letter-spacing:.01em;
-  text-shadow:0 0 9px rgba(255,128,107,.42)}
-.r1{--rc:#ffbd59;--rg:rgba(255,189,89,.2)}
-.r2{--rc:#f0a574;--rg:rgba(240,165,116,.16)}
-.r3{--rc:#b97848;--rg:rgba(185,120,72,.15)}
-tr.r1 th.time,tr.r2 th.time,tr.r3 th.time{color:#21150c;background:var(--rc)}
-td.today{background:rgba(240,162,58,.08);box-shadow:inset 1px 0 rgba(240,162,58,.34),inset -1px 0 rgba(240,162,58,.34)}
-td.nc{position:relative;overflow:hidden;background:var(--rg);
-  box-shadow:inset 0 0 0 2px var(--rc),inset 0 1px rgba(255,232,199,.12),0 0 16px var(--rg)}
-td.today.nc{background:linear-gradient(rgba(255,224,173,.12),rgba(255,224,173,.12)),var(--rg);
-  box-shadow:inset 0 0 0 2px var(--rc),inset 0 0 0 4px rgba(255,232,199,.66),0 0 19px var(--rg)}
+.b.daily{color:var(--gold-hi)}
+.b.week{color:var(--ember)}
+.b.hot{font-weight:700;font-size:14.5px;color:#ff4d2e;letter-spacing:.01em;
+  text-shadow:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000,
+    1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,
+    0 0 8px rgba(255,40,10,.35)}
+.r1{--rc:#ff4f2a;--rg:rgba(255,79,42,.16)}
+.r2{--rc:#ffc93c;--rg:rgba(255,201,60,.13)}
+.r3{--rc:#4fd6c4;--rg:rgba(79,214,196,.12)}
+tr.r1 th.time,tr.r2 th.time,tr.r3 th.time{color:#120a05;background:var(--rc)}
+td.today{background:rgba(232,184,74,.06)}
+td.nc{position:relative;overflow:hidden;background:var(--rg);box-shadow:inset 0 0 0 2px var(--rc)}
+td.nc::before{content:attr(data-rank);position:absolute;top:4px;left:5px;width:17px;height:17px;border-radius:50%;
+  background:var(--rc);color:#120a05;font-size:11px;font-weight:700;line-height:17px;text-align:center}
 td.nc.r1{animation:boxglow 1.8s ease-in-out infinite alternate}
 td.nc.r1::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 35%,rgba(255,208,138,.3) 50%,transparent 65%);
-  background-size:250% 100%;animation:sweep 2.2s linear infinite}
-td.nc .b{animation:twinkle 1.4s ease-in-out infinite alternate;transform-origin:center}
-.nextlist{display:grid;justify-items:start;gap:6px;margin-top:6px}
-.nx{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border:1px solid var(--rc);
-  border-left-width:6px;border-radius:8px;background:linear-gradient(145deg,rgba(255,208,138,.1),transparent 58%),var(--rg);
-  box-shadow:inset 0 1px rgba(255,232,199,.13),0 5px 14px rgba(0,0,0,.22),0 0 16px var(--rg);font-size:14px;
-  transition:transform .18s ease,box-shadow .18s ease}
-.nx:hover{transform:translateY(-2px);box-shadow:inset 0 1px rgba(255,232,199,.2),0 9px 20px rgba(0,0,0,.3),0 0 20px var(--rg)}
-.nx .when{color:var(--rc);font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 10px var(--rg)}
+  background:linear-gradient(110deg,transparent 35%,rgba(255,200,150,.22) 50%,transparent 65%);
+  background-size:250% 100%;animation:sweep 2.6s linear infinite}
+td.nc.r1 .b{animation:twinkle 1.8s ease-in-out infinite alternate}
+.nextlist{display:grid;gap:6px;margin-top:6px}
+.nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;border:1px solid var(--rc);
+  border-left-width:5px;border-radius:6px;background:var(--rg);font-size:14px}
+.nx .rk{width:20px;height:20px;border-radius:50%;background:var(--rc);color:#120a05;font-weight:700;font-size:12px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nx .when{color:var(--rc);font-weight:700;font-variant-numeric:tabular-nums}
 .nx .left{color:var(--muted);font-size:12.5px}
-.nx .who{color:var(--gold-hi);font-weight:700}
-@keyframes boxglow{from{box-shadow:inset 0 0 0 2px rgba(255,189,89,.72),0 0 10px rgba(255,189,89,.28)}to{box-shadow:inset 0 0 0 2px #ffd08a,inset 0 0 14px rgba(255,189,89,.5),0 0 18px rgba(255,189,89,.38)}}
+.nx .who{color:var(--fg);font-weight:500}
+@keyframes boxglow{from{box-shadow:inset 0 0 0 2px rgba(255,79,42,.5),inset 0 0 0 rgba(255,120,60,0)}to{box-shadow:inset 0 0 0 2px #ffb08a,inset 0 0 14px rgba(255,90,40,.55)}}
 @keyframes sweep{from{background-position:150% 0}to{background-position:-100% 0}}
-@keyframes twinkle{0%{transform:scale(1);filter:brightness(1)}100%{transform:scale(1.1);filter:brightness(1.2)}}
+@keyframes twinkle{0%{transform:scale(1);filter:brightness(1)}100%{transform:scale(1.08);filter:brightness(1.3)}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<h1>인트로서버 - 보스시간표 <span class="title-note">(커츠띵한번 보고오세요)</span></h1>
-<div class="sub">지금 <span class="now" id="clock"></span> · 다음 출현 3타임</div>
-<div class="voice-alert">
-<button id="voiceToggle" type="button" aria-pressed="false">음성 알림 켜기</button>
-<button id="voiceTest" type="button">음성 미리듣기</button>
-<span class="voice-status" id="voiceStatus" aria-live="polite">알림을 켜려면 버튼을 눌러주세요.</span>
-</div>
-<div class="nextlist" id="next"></div>
-</header>
-<div class="scroll"><table id="tt"></table></div>
+  <header>
+    <h1>보탐</h1>
+    <div class="sub">지금 <span class="now" id="clock"></span> · 다음 출현 3타임</div>
+    <div class="nextlist" id="next"></div>
+  </header>
+  <div class="scroll"><table id="tt"></table></div>
 </div>
 <script>
 const DAYS=["월","화","수","목","금","토","일"];
-const BOSSES=[{"n":"카스파","d":"월화수목금토일","t":["0200","0800","1400","2000"],"h":false},{"n":"네크로맨서","d":"월화수목금토일","t":["0200","0800","1400","2000"],"h":false},{"n":"이프리트","d":"월화수목금토일","t":["0100","0700","1300","1900"],"h":false},{"n":"베레스","d":"화목토","t":["0000"],"h":true},{"n":"바포메트","d":"월수금일","t":["0000"],"h":true},{"n":"큰뼈 흑장로","d":"월화수목금토일","t":["0900","1800"],"h":false},{"n":"데몬","d":"수토","t":["2100"],"h":true},{"n":"데스나이트","d":"화금일","t":["2100"],"h":true},{"n":"거대 여왕개미","d":"월수금일","t":["0200","1400"],"h":true},{"n":"커츠","d":"화목토","t":["0200","1400"],"h":true},{"n":"드레이크","d":"월화수목금토일","t":["0200","0900","1500"],"h":false},{"n":"에이션트 자이언트","d":"화목토","t":["0800","2000"],"h":true},{"n":"피닉스","d":"월목","t":["2100"],"h":true},{"n":"그미노","d":"월화수목금토일","t":["1000","2200"],"h":true},{"n":"얼음 여왕","d":"화","t":["0100"],"h":true},{"n":"오만보스","d":"화목토","t":["2100"],"h":true}];
-BOSSES.push({n:"테베 호루스",d:"목",t":["2300"],h:true});
-const voiceToggle=document.getElementById("voiceToggle");
-const voiceTest=document.getElementById("voiceTest");
-const voiceStatus=document.getElementById("voiceStatus");
-const speechSupported="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
-let voiceEnabled=false;
-const announcedAlerts=new Set();
-if(!speechSupported){
-  voiceToggle.disabled=true;
-  voiceTest.disabled=true;
-  voiceStatus.textContent="이 브라우저는 음성 알림을 지원하지 않습니다.";
-}else{
-  voiceToggle.addEventListener("click",()=>{
-    voiceEnabled=!voiceEnabled;
-    voiceToggle.setAttribute("aria-pressed",String(voiceEnabled));
-    voiceToggle.textContent=voiceEnabled?"음성 알림 끄기":"음성 알림 켜기";
-    voiceStatus.textContent=voiceEnabled?"중요 보스 출현 5분·1분 전 음성 알림 사용 중":"음성 알림이 꺼져 있습니다.";
-    if(!voiceEnabled)window.speechSynthesis.cancel();
-  });
-  voiceTest.addEventListener("click",()=>{
-    window.speechSynthesis.cancel();
-    speakBossAlert(5);
-  });
+const BOSSES=[
+  {"n":"카스파","d":"월화수목금토일","t":["0200","0800","1400","2000"],"h":false},
+  {"n":"네크로맨서","d":"월화수목금토일","t":["0200","0800","1400","2000"],"h":false},
+  {"n":"이프리트","d":"월화수목금토일","t":["0100","0700","1300","1900"],"h":false},
+  {"n":"베레스","d":"화목토","t":["0000"],"h":true},
+  {"n":"바포메트","d":"월수금일","t":["0000"],"h":true},
+  {"n":"큰뼈 흑장로","d":"월화수목금토일","t":["0900","1800"],"h":false},
+  {"n":"데몬","d":"수토","t":["2100"],"h":true},
+  {"n":"데스나이트","d":"화금일","t":["2100"],"h":true},
+  {"n":"거대 여왕개미","d":"월수금일","t":["0200","1400"],"h":true},
+  {"n":"커츠","d":"화목토","t":["0200","1400"],"h":true},
+  {"n":"드레이크","d":"월화수목금토일","t":["0200","0900","1500"],"h":false},
+  {"n":"에이션트 자이언트","d":"화목토","t":["0800","2000"],"h":true},
+  {"n":"피닉스","d":"월목","t":["2100"],"h":true},
+  {"n":"그미노","d":"월화수목금토일","t":["1000","2200"],"h":true},
+  {"n":"얼음 여왕","d":"화","t":["0100"],"h":true},
+  {"n":"오만보스","d":"화목토","t":["2100"],"h":true},
+  {"n":"테베 호루스","d":"목","t":["2300"],"h":true}
+];
+const grid={};
+for(const b of BOSSES){
+  const daily=b.d.length===7;
+  for(const t of b.t)for(const ch of b.d){
+    ((grid[t]??={})[DAYS.indexOf(ch)]??=[]).push({name:b.n,daily,hot:b.h});
+  }
 }
-function speakBossAlert(minutes){
-  const message=minutes===5
-    ?"보스 출현 5분 전입니다. 가실 분들은 미리 준비 부탁드립니다."
-    :"보스 출현 1분 전입니다.";
-  const utterance=new SpeechSynthesisUtterance(message);
-  utterance.lang="ko-KR";
-  utterance.rate=0.94;
-  utterance.pitch=1;
-  utterance.volume=1;
-  const koreanVoices=window.speechSynthesis.getVoices().filter(voice=>voice.lang.toLowerCase().startsWith("ko"));
-  const femaleVoice=/(female|woman|여성|heami|sunhi|seoyeon|yuna|jiwoo)/i;
-  const naturalVoice=/(natural|neural|online|enhanced)/i;
-  const koreanVoice=koreanVoices.find(voice=>femaleVoice.test(voice.name)&&naturalVoice.test(voice.name))
-    ||koreanVoices.find(voice=>/sunhi/i.test(voice.name))
-    ||koreanVoices.find(voice=>femaleVoice.test(voice.name))
-    ||koreanVoices.find(voice=>naturalVoice.test(voice.name))
-    ||koreanVoices[0];
-  if(koreanVoice)utterance.voice=koreanVoice;
+const times=Object.keys(grid).sort();
+const mins=t=>(+t.slice(0,2))*60+(+t.slice(2));
+const fmt=t=>t.slice(0,2)+":"+t.slice(2);
+const pad=n=>String(n).padStart(2,"0");
+const leftTxt=m=>m<60?`${m}분 후`:`${Math.floor(m/60)}시간`+(m%60?` ${m%60}분`:"")+" 후";
+let lastKey="";
+function render(){
+  const now=new Date();
+  const todayIdx=(now.getDay()+6)%7;
+  const curMin=now.getHours()*60+now.getMinutes();
+  const key=todayIdx+":"+curMin;
+  if(key===lastKey)return;
+  lastKey=key;
+  const next=[];
+  for(let k=0;k<8&&next.length<3;k++){
+    const d=(todayIdx+k)%7;
+    for(const t of times){
+      if(k===0&&mins(t)<=curMin)continue;
+      if(!grid[t][d])continue;
+      if(next.some(x=>x.t===t&&x.d===d))continue;
+      next.push({t,d,left:k*1440+mins(t)-curMin});
+      if(next.length===3)break;
+    }
+  }
+  const rankOf=(t,d)=>next.findIndex(x=>x.t===t&&x.d===d)+1;
+  let html="<thead><tr><th class='time'>출현시간</th>"+DAYS.map((d,i)=>`<th class="${i===todayIdx?'today':''}">${d}</th>`).join("")+"</tr></thead><tbody>";
+  for(const t of times){
+    const rowRank=Math.min(...next.map((x,i)=>x.t===t?i+1:9));
+    html+=`<tr class="${rowRank<9?'r'+rowRank:''}"><th class="time">${fmt(t)}</th>`;
+    DAYS.forEach((_,i)=>{
+      const list=grid[t][i]||[];
+      const r=rankOf(t,i);
+      html+=`<td class="${i===todayIdx?'today':''}${r?' nc r'+r:''}"${r?` data-rank="${r}"`:''}>`+list.map(b=>`<span class="b ${b.hot?'hot':(b.daily?'daily':'week')}">${b.name}</span>`).join("")+"</td>";
+    });
+    html+="</tr>";
+  }
+  document.getElementById("tt").innerHTML=html+"</tbody>";
+  document.getElementById("clock").textContent=`${DAYS[todayIdx]} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  document.getElementById("next").innerHTML=next.length===0?"-":next.map((x,i)=>
+    `<div class="nx r${i+1}"><span class="rk">${i+1}</span><span class="when">${DAYS[x.d]} ${fmt(x.t)}</span><span class="left">${leftTxt(x.left)}</span><span class="who">${grid[x.t][x.d].map(b=>b.name).join(", ")}</span></div>`).join("");
+}
+render();
+setInterval(render,5000);
+</script>
+</body>
+</html>
